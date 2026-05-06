@@ -1,0 +1,62 @@
+/* Ostoslista (kauppa.html) */
+
+#shopping-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden; /* estää sivun leviämisen swipetessä */
+}
+
+/* yksittäinen rivi */
+.list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: white;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+
+    font-size: 18px;
+    user-select: none;
+    
+    /*Swipe & Drag asetukset */
+    position: relative;
+    cursor: grab;
+    touch-action: pan-y; /* sallii pystyskrollauksen, muttei sotke swipeä(poistoa) */
+    transition: transform 0.25s ease, opacity 0.25s ease; /*tekee swipe animaatiosta sulavan, ease tuo pehmeyden*/
+    will-change: transform; /* optimoi transform-animaatiot, parantaa käyttöä, vie muistia*/
+}
+
+.list-row:active {
+    cursor: grabbing;
+}
+
+/*** Animaatiot + Rivien tilat ***/
+
+/* Drag-tila (Raahaus) efektit */
+.list-row.dragging {
+    opacity: 0.5;
+    background: #fafafa;
+}
+
+/* Kohde, jonka päälle raahataan efekti */
+.drag-over {
+    border: 2px dashed #0f0 !important; /*!important nostaa rivin prion kärkeen, vaikeuttaa ylläpitoa*/
+}
+
+/* Swipe-tila (Pyyhkäisy) */
+.list-row.swiping {
+    transition: none; /* rivi liikkuu heti ilman viivettä */
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Kerätty tuote */
+.list-row.checked {
+    text-decoration: line-through;
+    background: #e0e0e0;
+    color: #888;
+    opacity: 0.8;
+}

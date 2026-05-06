@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    
+    <header id="topbar">
+        🏃 Liikunta
+    </header>
+
+    <a href="index.html" class="back-btn">🏠 Etusivu</a>
+
+    <main id="content">
+        <section class="panel">
+            <h1>Liikuntasessiot</h1>
+            <div class="workout-controls">
+                <label for="sport-select">Laji:</label>
+                <select id="sport-select">
+                    <option value="kävely">Kävely</option>
+                    <option value="pyöräily">Pyöräily</option>
+                    <option value="säbä">Säbä</option>
+                    <option value="muu">Muu</option>
+                </select>
+
+                <button id="start-btn" class="btn">Aloita</button>
+                <button id="stop-btn" class="btn" disabled>Lopeta</button>
+            </div>
+            <div class="timer-box">
+                <span id="status">Ei aktiivia</span>
+                <span id="timer">00:00:00</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Raportit</h2>
+            <div id="reports-container">
+                <div class="report-section">
+                    <p id="week-report"><strong>Viime viikko:</strong> Ladataan...</p>
+                </div>
+                <div class="report-section">
+                    <p id="month-report"><strong>Viime kuukausi:</strong> Ladataan...</p>
+                </div>
+                <div class="report-section">
+                    <p id="total-report"><strong>Kokonaistilasto:</strong> Ladataan...</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="panel">
+            <h2>Aiemmat suoritukset</h2>
+            <ul id="session-list" class="session-list"></ul>
+        </section>
+    </main>
+
+    <script src="./js/core/liikunta.js"></script>
+</body>
+</html>

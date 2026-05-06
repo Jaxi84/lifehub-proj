@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+    
+    <header id="topbar">
+        🍎 Syönnit
+    </header>
+
+    <a href="index.html" class="back-btn">🏠 Etusivu</a>
+
+    <main id="content">
+        <section class="panel">
+            <h2>Kirjaa päivän syönnit</h2>
+            
+            <label>
+                Päivämäärä:
+                <input type="date" id="syonti-pvm" style="font-size: 1rem; padding: 8px;">
+            </label>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px;">
+                <label>Tapahtuma
+                    <select id="ruokailu-tyyppi" style="font-size: 1rem;">
+                        <option value="ap">Aamupala</option>
+                        <option value="lo">Lounas</option>
+                        <option value="p">Päivällinen</option>
+                        <option value="ip">Iltapala</option>
+                        <option value="herkut">Herkut</option>
+                    </select>
+                </label>
+                <label>Klo / Tila
+                    <select id="klo-aika" style="font-size: 1rem;"></select>
+                </label>
+            </div>
+
+            <button id="add-btn" style="margin-top: 15px; width: 100%; padding: 12px;">Tallenna merkintä</button>
+        </section>
+
+        <section class="panel">
+            <h2>Aiemmat syönnit</h2>
+            <div id="syonnit-list" class="session-list"></div>
+        </section>
+    </main>
+
+    <script src="./js/core/functions.js"></script>    
+    <script src="./js/core/syonnit.js"></script>
+</body>
+</html>

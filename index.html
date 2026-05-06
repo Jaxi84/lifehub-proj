@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeHub</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+
+    <!-- kello -->
+    <header id="topbar">
+        <div id="clock">00:00:00</div>
+    </header>
+
+    <!-- Dash-->
+    <section class="dashboard-container" id="dash">
+
+        <div class="dashboard-panel">
+            <h2>Päivän yhteenveto</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-col">
+                    <p id="sum-todo">Tehtäviä: 0</p>
+                    <p id="sum-walk">Kävely: 0 min</p>
+                </div>
+
+                <div class="summary-col">
+                    <p id="sum-shop">Kauppalista: 0 / 0</p>
+                    <p id="sum-food">Ateriat: 0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <h2>Tehtävät</h2>
+            
+            <div class="workout-weather-split">
+                <div class="workout-stats">
+                    <p id="todo-count">0 tehtävää</p>
+                </div>
+
+                <div class="todo-preview" id="todo-preview">
+                    <span style="color:#666; font-size: 0.9rem;">Ladataan...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-panel" id="workout-panel">
+            <h2>Liikunta & Sää</h2>
+            
+            <div class="workout-weather-split">
+                <div class="workout-stats">
+                    <p>Viime viikko: 0 sessiota, 0min</p>
+                    <p>Tänään: 0min</p>
+                </div>
+
+                <div class="weather-widget">
+                    <div class="weather-main">
+                        <span id="weather-icon">⏳</span>
+                        <span id="weather-temp">...</span>
+                    </div>
+                    <span id="weather-wind"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-panel">
+            <h2>Kauppalista</h2>
+            <p id="shop-count">0 tuotetta</p>
+            <p id="shop-remaining">Keräämättömiä: 0</p>
+        </div>
+
+        <div class="dashboard-panel">
+            <h2>Ruokapäiväkirja</h2>
+            
+            <div class="workout-weather-split">
+                <div class="workout-stats">
+                    <p id="food-count">0 ateriaa</p>
+                </div>
+
+                <div class="todo-preview" id="food-preview">
+                    <span style="color:#666; font-size: 0.9rem;">Ladataan...</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- dotit -->
+    <div class="dots-nav">
+        <span class="dot-btn" data-target="0">🏠</span> <!-- Päivän yhteenveto -->
+        <span class="dot-btn" data-target="1"></span> <!-- ToDo -->
+        <span class="dot-btn" data-target="2"></span> <!-- Liikunta -->
+        <span class="dot-btn" data-target="3"></span> <!-- Kauppa -->
+        <span class="dot-btn" data-target="4"></span> <!-- Syönnit -->
+    </div>
+
+    <!-- napit -->
+    <section class="quick-actions">
+        <a href="todo.html" class="btn">📋 ToDo</a>
+        <a href="liikunta.html" class="btn">🚶 Liikunta</a>
+        <a href="syonnit.html" class="btn">🍎 Syöminen</a>
+        <a href="kauppa.html" class="btn">🛒 Kauppalista</a>
+    </section>
+
+    <script src="./js/core/mainpage.js"></script>
+
+</body>
+
+</html>

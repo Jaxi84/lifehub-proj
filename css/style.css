@@ -1,0 +1,85 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #bdbdbd55;
+    color: #111;
+    overscroll-behavior-x: none; /*estää vaakasuuntaisen yliskrollauksen */
+}
+
+#topbar {
+    position: sticky;
+    top: 0; /* pysyy näytön yläreunassa skrollatessa */
+    z-index: 10;    /* varmistaa että topbar on päällimmäisin elementti */
+    background: #000;
+    color: #0f0;
+    padding: 12px;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+#content {
+    padding: 20px;
+    max-width: 600px;   /*rajataan sisällön leveys deskarissa*/
+    margin: 0 auto;     /*rajataan sisällön leveys deskarissa*/
+    padding-bottom: 10em; /* Alkuperäinen padding-bottom säilytetty liikunta-sivua varten */
+}
+
+
+/* Responsiivisuus: pienet näytöt */
+@media (max-width: 420px) {
+
+    /* Etusivu: napit yhteen sarakkeeseen jos ahistaa */
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    /* dashin 2-sarakkeiset jaot yhdelle sarakkeelle */
+    .workout-weather-split {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Liikunta: kontrollit allekkain */
+    .workout-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #sport-select,
+    #start-btn,
+    #stop-btn {
+        width: 100%;
+        min-width: 0; /* estää min-width pakottamasta ylileveyttä */
+    }
+
+    /* yläpalkkia pienemmäksi jos tarvii */
+    #topbar {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Liikunta – mobiilikorjaus */
+@media (max-width: 480px) {
+
+    .workout-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .workout-controls label {
+        display: block;
+        margin: 0;
+    }
+
+    #sport-select,
+    #start-btn,
+    #stop-btn {
+        width: 100%;
+        min-width: 0;
+    }
+}

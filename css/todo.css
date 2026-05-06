@@ -1,0 +1,50 @@
+/* to-do (todo.html)*/ 
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/*Yksittäinen rivi */
+.todo-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: white;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #eee; /* yhdenmukaistettu kaupan kanssa */
+
+    font-size: 18px;
+    user-select: none;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.todo-row:active {
+    cursor: grabbing;
+}
+
+/* Animaatiot ja tilat */
+
+/*Swipe highlight */
+.todo-row.swiping {
+    transition: none; /* rivi liikkuu heti ilman viivettä */
+}
+
+/*Tehty */
+.todo-row.checked {
+    text-decoration: line-through;
+    background: #c0c0c0;
+    color: #666;
+}
+
+/*Poistettu-animaatio (Swipe) */
+.todo-row.removed {
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+}
