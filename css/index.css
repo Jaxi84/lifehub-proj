@@ -190,3 +190,8 @@
     overflow: hidden;       /*piilottaa ylittävän tekstin*/
     text-overflow: ellipsis; /* katkaisee liian pitkän tekstin kolmella pisteellä, tarvitsee white-space:n ja overflow:n */
 }
+
+.empty-msg {
+    color: #666;
+    font-size: 0.8rem;
+}

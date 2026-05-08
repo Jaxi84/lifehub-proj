@@ -312,41 +312,47 @@ function renderTodoPreview() {
 
 function renderEatingPreview() {
     const syonnitData = JSON.parse(localStorage.getItem('syonnit-data') || '[]');
-    const todayStr = new Date().toISOString().split('T')[0]; 
+    // ruotsin ISO-päivämäärä tallennukseen ja hakuun, koska antaa oikean YYYY-MM-DD, 
+    // muodon toisin kuin suomen fi-FI 
+    const todayStr = new Date().toLocaleDateString('sv-SE');
+    //aikaisemmin käytetty saattaa sotkea päivän lähellä puoltayötä, koska käyttää UTC
+    //const todayStr = new Date().toISOString().split('T')[0]; 
     const paiva = syonnitData.find(item => item.pvm === todayStr);
 
-    const countEl = document.getElementById('food-count');
-    const previewEl = document.getElementById('food-preview');
-    const sumFoodEl = document.getElementById('sum-food');
+    // hox: querySelectorAll hakee kaikki, vaikka id olisi duplikaatti,
+    // aikaisemmin käytetty getElementById, joka ei toiminut kloonien kanssa
+    // päivitetty vielä käyttämään luokkia (.), ei ID-tunnuksia (#)
+    const countEls = document.querySelectorAll('.food-count');
+    const previewEls = document.querySelectorAll('.food-preview');
+    const sumFoodEls = document.querySelectorAll('.sum-food');
+    // Apufunktiot infinite looppia varten annetaan textContent ja innerHTML kaikille elementeille
+    //if (el) tarkistaa ettei kaadu, jos jokin menee taas vihkoon
+    const setTextAll = (nodes, text) => nodes.forEach(el => { if (el) el.textContent = text; });
+    const setHtmlAll = (nodes, html) => nodes.forEach(el => { if (el) el.innerHTML = html; });
 
     if (!paiva) {
-        if (countEl) countEl.textContent = '0 ateriaa';
-        if (sumFoodEl) sumFoodEl.textContent = 'Ateriat: 0';
-        if (previewEl) previewEl.innerHTML = '<span style="color:#666; font-size: 0.8rem;">Ei vielä merkintöjä.</span>';
+        setTextAll(countEls, '0 ateriaa');
+        setTextAll(sumFoodEls, 'Ateriat: 0');
+        setHtmlAll(previewEls, '<span class="empty-msg">Ei merkintöjä.</span>');
         return;
     }
 
-    let lkm = 0;
-    ['ap', 'lo', 'p', 'ip'].forEach(k => { if (paiva[k] && paiva[k] !== '-') lkm++; });
+    // Lasketaan ateriat
+    const lkm = ['ap', 'lo', 'p', 'ip'].reduce(
+        (acc, k) => (paiva[k] && paiva[k] !== '-') ? acc + 1 : acc,
+        0
+    );
 
-    if (countEl) countEl.textContent = `${lkm} ateriaa`;
-    if (sumFoodEl) sumFoodEl.textContent = `Ateriat: ${lkm}`;
+    setTextAll(countEls, `${lkm} ateriaa`);
+    setTextAll(sumFoodEls, `Ateriat: ${lkm}`);
 
-    if (previewEl) {
-        previewEl.innerHTML = '';
-        const pallo = paiva.herkut ? '🔴' : '🟢';
-        
-        const d1 = document.createElement('div');
-        d1.className = 'todo-preview-item';
-        d1.textContent = `Ap ${paiva.ap} | Lo ${paiva.lo}`;
-        
-        const d2 = document.createElement('div');
-        d2.className = 'todo-preview-item';
-        d2.textContent = `P ${paiva.p} | Ip ${paiva.ip} ${pallo}`;
-        
-        previewEl.appendChild(d1);
-        previewEl.appendChild(d2);
-    }
+    const pallo = paiva.herkut ? '🔴' : '🟢';
+    const html = `
+        <div class="todo-preview-item">Ap ${paiva.ap} | Lo ${paiva.lo}</div>
+        <div class="todo-preview-item">P ${paiva.p} | Ip ${paiva.ip} ${pallo}</div>
+    `;
+
+    setHtmlAll(previewEls, html);
 }
 
 

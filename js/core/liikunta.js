@@ -332,7 +332,7 @@ function editSession(index, rowEl) {
 startBtn.addEventListener('click', startSession);
 stopBtn.addEventListener('click', stopSession);
 
-loadAll();
+loadState();
 renderSessions();
 renderReports();
 
