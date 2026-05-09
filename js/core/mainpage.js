@@ -9,8 +9,6 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-
-
 /* INFINITE DASHBOARD (SWIPE + DOTS) */
 
 /*
@@ -255,7 +253,6 @@ function formatTime(seconds) {
     return h > 0 ? `${h}h ${m}min` : `${m}min`;
 }
 
-
 /*  SÄÄ 
     - open-meteo ei tarvi api-avainta 
     - URL - query stringillä
@@ -284,7 +281,6 @@ async function fetchWeather() {
         console.error("Säävirhe", e);
     }
 }
-
 
 /* Previewit */
 function renderTodoPreview() {
@@ -354,7 +350,6 @@ function renderEatingPreview() {
 
     setHtmlAll(previewEls, html);
 }
-
 
 /* Init */
 window.addEventListener('load', () => {

@@ -23,7 +23,6 @@ let sessions = [];        // Kaikki tallennetut sessiot
 let activeSession = null; // Käynnissä oleva sessio
 let timerId = null;       // setInterval-tunniste ajastinta varten
 
-
 /* Mutoiluja */
 
 // Sekunnit -> hh:mm:ss
@@ -66,7 +65,6 @@ function toLocalISO(ts) { //ISO8601
     return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
-
 /* LOCAL STORAGE*/
 
 // Tallentaa koko tilan localStorageen
@@ -96,7 +94,6 @@ function loadState() {
         activeSession = null;
     }
 }
-
 
 /* RAPORTOINTI*/
 
@@ -169,7 +166,6 @@ function renderReports() {
         ${formatDuration(totalDuration)}`;
 }
 
-
 /* LISTAUS */
 
 // Päivittää aiemmat suoritukset -listan
@@ -208,7 +204,6 @@ function renderSessions() {
         sessionListEl.appendChild(li);
     });
 }
-
 
 /* AKTIIVINEN SESSIO */
 
@@ -263,7 +258,6 @@ function stopSession() {
     renderSessions();
     renderReports();
 }
-
 
 /* Sessioiden muokkaus */
 
@@ -325,7 +319,6 @@ function editSession(index, rowEl) {
         renderReports();
     };
 }
-
 
 /* Init */
 
